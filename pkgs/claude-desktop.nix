@@ -6,7 +6,6 @@
   p7zip,
   icoutils,
   buildNpmPackage,
-  jq,
   imagemagick,
   makeDesktopItem,
   makeWrapper,
@@ -24,11 +23,9 @@
     };
     npmDepsHash = "sha256-s7qke7VBAWFBzlp3lTpxOwdd3t75iIuKnVEGWvo/yNY=";
     dontNpmBuild = true;
-    npmFlags = [ "--omit=dev" "--ignore-scripts" ];
-    nativeBuildInputs = [ jq ];
+    npmFlags = [ "--ignore-scripts" ];
     postPatch = ''
       cp ${./asar-package-lock.json} package-lock.json
-      jq 'del(.scripts.prepare)' package.json > package.json.tmp && mv package.json.tmp package.json
     '';
   };
   srcExe = fetchurl {
